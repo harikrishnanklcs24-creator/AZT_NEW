@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZT-NO | Adaptive Zero-Trust Observer</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>AZT-NO // ZERO-TRUST OBSERVER</h1>
+            <div>
+                <button id="report-btn">Generate Report</button>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Model Accuracy</h3>
+                <div class="value" id="acc-val">0.00%</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Analyzed</h3>
+                <div class="value" id="total-val">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Threats Detected</h3>
+                <div class="value" id="threat-val">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Intel Matches</h3>
+                <div class="value" id="intel-val">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Inference (ms)</h3>
+                <div class="value" id="time-val">0.00</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h2>Threat Timeline</h2>
+                <canvas id="timelineChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>Threat Distribution</h2>
+                <canvas id="distChart"></canvas>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h2>Trust Scores (Top Risky IPs)</h2>
+                <table id="trust-table">
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>Trust Score</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            <div class="chart-container">
+                <h2>Recent Detections</h2>
+                <div id="detections">
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container" style="margin-top: 2rem;">
+            <h2>External Intelligence Source</h2>
+            <div id="intel-source" style="font-size: 0.9rem; color: var(--text-secondary);">
+                Fetching sources...
+            </div>
+        </div>
+    </div>
+
+    <div id="report-modal" class="modal">
+        <div class="modal-content">
+            <h2>Security Summary Report</h2>
+            <div id="report-body"></div>
+            <button onclick="document.getElementById('report-modal').style.display='none'"
+                style="margin-top:1rem; padding: 0.5rem 1rem;">Close</button>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
